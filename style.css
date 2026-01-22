@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+
+.container{
+    max-width: 90%;
+    margin: 0 auto;
+    padding-top: 30px;
+
+}
+
+.card_wrapper{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: space-between;
+    border-radius: 15px;
+    background-color: rgb(255, 252, 248);
+    overflow: hidden;
+    padding: 0px 5px;
+    padding-bottom: 10px;
+    cursor: pointer;
+}
+.card:hover{
+    background-color: #f0f0f0;
+    
+
+}
+.card img{
+    width: 100%;
+}
+.card_price{
+    color: #7f4dff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+}
+.cash-price{
+    color: #7e818c;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+}
+.description{
+    color: #1f2026;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+}
+.rating{
+    color: #7e818c;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+}
+.savat{
+    background-color: #7000ff;
+    color: #fff;
+    font-size: 14px;
+    border: none;
+    border-radius: 15px;
+    padding: 10px;
+    cursor: pointer;
+}
+.savat:hover{
+    background-color:#913dff; 
+    box-shadow: 0px 1px 2px #a45fff;
+}
