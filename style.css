@@ -230,3 +230,17 @@
   align-items: center;
   padding: 0 10px;
 }
+
+
+.noInfo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+.noInfo img{
+  width: 200px;
+}
+.noInfo{
+  font-size: 18px;
+}

@@ -2,14 +2,17 @@ const API_URL = "https://6970e3e378fec16a63ff5c5b.mockapi.io/uzum";
 
 fetch(API_URL)
   .then((res) => res.json())
-  .then((data) => getData(data))
+  .then((data) => {
+    getData(data);
+    updateCart();
+  })
   .catch((error) => console.log(error));
 
 let cardWrapper = document.querySelector(".card_wrapper");
 let savatWrapper = document.querySelector(".savat_wrapper");
 let countElement = document.querySelector(".count");
 
-let cart = [];
+let cart = JSON.parse(localStorage.getItem("uzum_cart")) || [];
 
 function getData(data) {
   data.forEach((value) => {
@@ -55,6 +58,8 @@ function addKorzinka(id, title, price, img) {
 function updateCart() {
   let totalItems = cart.reduce((sum, num) => sum + num.quantity, 0);
   countElement.textContent = totalItems;
+  localStorage.setItem('uzum_cart', JSON.stringify(cart))
+  
 
   if (cart.length === 0) {
     savatWrapper.innerHTML = `
@@ -64,7 +69,12 @@ function updateCart() {
           <i class="fa-solid fa-x"></i>
         </label>
     </div>
+    <div class="noInfo">
+    <img src="https://uzum.uz/static/img/shopocat.490a4a1.png" alt="">
+    
     <p style="text-align: center; padding: 50px 0; color: #7e818c;">Savatingiz bo'sh</p>
+    </div>
+    
   `;
     return;
   }
@@ -112,7 +122,10 @@ savatWrapper.innerHTML = `
         Buyurtma berish
       </button>
     </div>
-`}
+`
+
+
+}
 
 
 
@@ -151,7 +164,7 @@ function decreaseQuantity(id){
   console.log(ans)
   if(ans == true){
     alert("Buyurtmangiz 24 soat ichida yetqazilib beriladi 🎉 ")
-    cart.length = 0
+    cart = []
     updateCart()
   }
   
